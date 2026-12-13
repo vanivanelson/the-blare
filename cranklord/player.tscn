@@ -1,0 +1,128 @@
+[gd_scene load_steps=16 format=3 uid="uid://dy6h7uavd24n1"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_x3eeg"]
+[ext_resource type="PackedScene" uid="uid://yjd4h8t7ssdq" path="res://dead.tscn" id="2_71dcf"]
+[ext_resource type="Texture2D" uid="uid://baoa175vry18y" path="res://assets/blark0.png" id="2_aff0b"]
+[ext_resource type="Texture2D" uid="uid://c48cv1kdincf3" path="res://assets/blark4.png" id="3_h3isc"]
+[ext_resource type="Texture2D" uid="uid://dlvmtocf6rbu7" path="res://assets/blark3.png" id="4_4flls"]
+[ext_resource type="Texture2D" uid="uid://k6jwdoij6s83" path="res://assets/blark7.png" id="5_s56b6"]
+[ext_resource type="Texture2D" uid="uid://w1dyvwei1oge" path="res://assets/blark1.png" id="6_2vc62"]
+[ext_resource type="Texture2D" uid="uid://bvbomyilnfnwk" path="res://assets/blark2.png" id="7_j6jnl"]
+[ext_resource type="Texture2D" uid="uid://4e4suhjrn45l" path="res://assets/blark5.png" id="8_be7q6"]
+[ext_resource type="Texture2D" uid="uid://kncttjmh4wvh" path="res://assets/blark6.png" id="9_86rfk"]
+[ext_resource type="AudioStream" uid="uid://b8lrkyme51cmh" path="res://sfx/544676__clueless79__shotgun-02.wav" id="10_ugc65"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ku4hr"]
+size = Vector2(17.3333, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fjksx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aff0b")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_h3isc")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4flls")
+}],
+"loop": true,
+"name": &"jump_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_s56b6")
+}],
+"loop": true,
+"name": &"jump_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_2vc62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j6jnl")
+}],
+"loop": true,
+"name": &"run_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_be7q6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_86rfk")
+}],
+"loop": true,
+"name": &"run_up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys25q"]
+size = Vector2(59, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1lyn3"]
+size = Vector2(18, 29)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 9
+floor_constant_speed = true
+script = ExtResource("1_x3eeg")
+dead = ExtResource("2_71dcf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 2)
+scale = Vector2(1.5, 2)
+shape = SubResource("RectangleShape2D_ku4hr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_fjksx")
+animation = &"jump_side"
+
+[node name="Gun" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="GunShape" type="CollisionShape2D" parent="Gun"]
+position = Vector2(29.5, 0)
+shape = SubResource("RectangleShape2D_ys25q")
+
+[node name="ColorRect" type="ColorRect" parent="Gun"]
+z_index = -1
+offset_top = -13.0
+offset_right = 59.0
+offset_bottom = 13.0
+
+[node name="ShotCD" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-1, 1.5)
+shape = SubResource("RectangleShape2D_1lyn3")
+
+[node name="Gunshot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_ugc65")
+volume_db = -5.0
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]

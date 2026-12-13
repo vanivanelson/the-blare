@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3 uid="uid://dgaxab5gyrp4e"]
+
+[ext_resource type="Texture2D" uid="uid://bc2u7rb61tmc7" path="res://assets/ui/hint_0.png" id="1_o1yhm"]
+[ext_resource type="Texture2D" uid="uid://ybsqdssvf6si" path="res://assets/ui/hint_1.png" id="2_mpxab"]
+[ext_resource type="Texture2D" uid="uid://f7bojupmi83l" path="res://assets/ui/hint_2.png" id="3_yj8p6"]
+[ext_resource type="Texture2D" uid="uid://d2b8vk58uauni" path="res://assets/ui/hint_3.png" id="4_e24j8"]
+[ext_resource type="Texture2D" uid="uid://drifv0jvis7b8" path="res://assets/ui/hint_4.png" id="5_n1mjn"]
+[ext_resource type="Texture2D" uid="uid://bteftv0oxqy61" path="res://assets/ui/hint_5.png" id="6_uhhxu"]
+[ext_resource type="Texture2D" uid="uid://d3k6m0tuuorsb" path="res://assets/ui/hint_6.png" id="7_ym2qd"]
+[ext_resource type="Texture2D" uid="uid://u0iwwasipgx0" path="res://assets/ui/hint_7.png" id="8_tmcrx"]
+[ext_resource type="Script" path="res://hint_movement.gd" id="9_pogd8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m4dmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_n1mjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uhhxu")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yj8p6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e24j8")
+}],
+"loop": true,
+"name": &"look",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_o1yhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mpxab")
+}],
+"loop": true,
+"name": &"move",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ym2qd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tmcrx")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 1.0
+}]
+
+[node name="HintMovement" type="AnimatedSprite2D"]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_m4dmy")
+animation = &"jump"
+script = ExtResource("9_pogd8")

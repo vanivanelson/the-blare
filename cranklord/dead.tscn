@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://yjd4h8t7ssdq"]
+
+[ext_resource type="Texture2D" uid="uid://dy5dxnp6gnpc6" path="res://assets/blarkdead.png" id="1_taqrn"]
+[ext_resource type="Script" path="res://dead.gd" id="2_u831c"]
+
+[node name="Dead" type="Sprite2D"]
+scale = Vector2(2, 2)
+texture = ExtResource("1_taqrn")
+script = ExtResource("2_u831c")
+
+[node name="OnScreen" type="VisibleOnScreenNotifier2D" parent="."]

@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyx7vogo1hr8v"]
+
+[ext_resource type="Texture2D" uid="uid://c8k2j2jnw5kj" path="res://assets/bloke.png" id="1_dhc50"]
+[ext_resource type="Texture2D" uid="uid://cmedxehrcvbsf" path="res://assets/bloski.png" id="2_1meo6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ufyut"]
+texture = ExtResource("1_dhc50")
+texture_region_size = Vector2i(12, 12)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6q524"]
+texture = ExtResource("2_1meo6")
+texture_region_size = Vector2i(12, 12)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -6, 6, 6, -6, 6)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, -6, 6)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, 6, -6, 6)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, 6, 6)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -6, 6, 6, -6, 6)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, -6, 6)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, 6, -6, 6)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -6, 6, -6, 6, 6)
+
+[sub_resource type="TileSet" id="TileSet_r41rx"]
+tile_size = Vector2i(12, 12)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_ufyut")
+sources/2 = SubResource("TileSetAtlasSource_6q524")
+
+[node name="Tiles" type="TileMapLayer"]
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_r41rx")

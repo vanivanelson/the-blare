@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dygpyc16wswnc"]
+
+[ext_resource type="Script" path="res://pickup_setup.gd" id="1_r1jog"]
+[ext_resource type="PackedScene" uid="uid://bg173ipdxmauw" path="res://get_speed.tscn" id="2_5aiqs"]
+[ext_resource type="FontFile" uid="uid://c8d3comrixvew" path="res://assets/ui/Roboto-Regular.ttf" id="3_r36h1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_148ur"]
+font = ExtResource("3_r36h1")
+font_size = 18
+font_color = Color(1, 1, 0, 1)
+
+[node name="PickupSetup" type="Node2D"]
+script = ExtResource("1_r1jog")
+
+[node name="GetSpeed" parent="." instance=ExtResource("2_5aiqs")]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -41.0
+offset_right = 44.0
+offset_bottom = -12.0
+pivot_offset = Vector2(30, 23)
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Speed: 1"
+label_settings = SubResource("LabelSettings_148ur")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[connection signal="body_entered" from="GetSpeed" to="." method="_on_get_speed_body_entered"]

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3v7ip8ukcwph"]
+
+[ext_resource type="Texture2D" uid="uid://ce202jpinufri" path="res://assets/bloc-1.png.png" id="1_vidti"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jb40"]
+
+[node name="Block" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1jb40")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_vidti")
